@@ -40,7 +40,8 @@ connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; fram
 
 - Chỉ chạy mã từ các tệp của chính trang. Không có mã nội tuyến, không có `on...=`, không `eval`. Vì vậy kể cả khi một chuỗi bẩn lọt vào trang, trình duyệt không chạy nó.
 - `style-src-attr 'unsafe-inline'` là thỏa hiệp duy nhất: thanh tiến độ và độ rộng hình vẽ dùng thuộc tính `style`. Thuộc tính kiểu dáng không chạy được mã.
-- Trang có thêm hai mã băm `sha256-…` trong `script-src` và `style-src`: đó là mã và kiểu dáng của huy hiệu "Powered by Netlify" mà gói miễn phí bắt buộc hiển thị khi đặt app trên Netlify. Chỉ đúng hai khối đó được phép chạy; trên GitHub Pages chúng không được dùng. Khi Netlify đổi huy hiệu, mã băm phải cập nhật, nếu không huy hiệu hiện vỡ thành một khung lớn.
+- Trang có thêm một mã băm `sha256-…` trong `script-src`: đó là mã của huy hiệu "Powered by Netlify" mà gói miễn phí bắt buộc hiển thị khi đặt app trên Netlify. Chỉ đúng khối mã đó được phép chạy. Khi Netlify đổi mã, phải cập nhật mã băm, nếu không huy hiệu không mở, không đóng được.
+- `style-src` cho phép kiểu dáng nội tuyến (`'unsafe-inline'`), vì kiểu dáng của huy hiệu chứa kích thước cửa sổ nên mỗi khổ màn hình có một mã băm khác. Kiểu dáng không chạy được mã; `img-src`, `font-src`, `connect-src` chỉ cho phép chính trang nên một đoạn CSS lạ cũng không gửi được dữ liệu ra ngoài. Bản một tệp vẫn liệt kê mã băm kiểu dáng nên trình duyệt bỏ qua `'unsafe-inline'` ở bản đó.
 - Chính sách có ở hai nơi: thẻ `<meta>` trong trang (áp dụng ở mọi máy chủ) và tiêu đề HTTP trong `netlify.toml` (thêm `frame-ancestors`). Kiểm thử bảo đảm hai nơi trùng nhau.
 - Bản một tệp nhúng mã vào trang; `tools/dong_goi.py` thay `'self'` bằng mã băm SHA-256 của từng khối, nên bản đó cũng không cần `unsafe-inline` cho mã.
 

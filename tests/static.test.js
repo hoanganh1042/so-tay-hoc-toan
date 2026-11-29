@@ -10,7 +10,7 @@ const { ROOT, WEB, APP_HTML, read, html, scripts } = require('./helpers.js');
 const page = html();
 const webJs = fs.readdirSync(WEB).filter(f => f.endsWith('.js'));
 
-test('trang có CSP chặt: chỉ chạy mã từ chính trang, không unsafe-inline, không unsafe-eval', () => {
+test('trang có CSP chặt: chỉ chạy mã từ chính trang, không unsafe-eval, kiểu dáng không gửi được dữ liệu ra ngoài', () => {
   const m = page.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
   assert.ok(m, 'thiếu thẻ CSP');
   const d = Object.fromEntries(m[1].split(';').map(s => s.trim().split(/\s+/)).map(([k, ...v]) => [k, v.join(' ')]));
@@ -19,7 +19,11 @@ test('trang có CSP chặt: chỉ chạy mã từ chính trang, không unsafe-in
   assert.equal(d['object-src'], "'none'");
   assert.equal(d['base-uri'], "'none'");
   assert.equal(d['connect-src'], "'self'");
-  assert.doesNotMatch(d['style-src'], /unsafe-inline/);
+  // Kiểu dáng nội tuyến được phép (huy hiệu Netlify nhúng kích thước cửa sổ vào kiểu dáng nên không liệt kê mã băm được).
+  // Kiểu dáng không chạy được mã, và img-src, font-src chỉ cho chính trang nên CSS lạ cũng không gửi được dữ liệu ra ngoài.
+  assert.match(d['style-src'], /^'self'( 'unsafe-inline')?$/);
+  assert.equal(d['img-src'], "'self' data:");
+  assert.equal(d['font-src'], "'self'");
   assert.doesNotMatch(m[1], /unsafe-eval/);
 });
 
