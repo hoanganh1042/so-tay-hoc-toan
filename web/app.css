@@ -670,5 +670,10 @@ header.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:co
 /* Dấu nhân "·": nới khoảng hai bên và làm đậm để không dính vào chữ số. */
 .mul{display:inline-block;margin:0 .2em;font-weight:700;transform:scale(1.15)}
 /* Bản trên Netlify (gói miễn phí) có huy hiệu cố định ở góc dưới: chừa chỗ để không che thanh tab. */
-.nf-badge body{padding-bottom:calc(var(--tabbar,0px) + 64px)}
-@media (max-width:719px){.nf-badge nav.tabs{bottom:64px}.nf-badge nav.tabs::after{content:"";position:absolute;left:0;right:0;top:100%;height:64px;background:var(--bg)}}
+/* Máy tính: huy hiệu ở góc dưới phải, chừa một khoảng nhỏ ở cuối trang để không che nội dung cuối. */
+.nf-badge body{padding-bottom:calc(var(--tabbar,0px) + 56px)}
+/* Điện thoại: thanh tab giữ sát đáy; huy hiệu thu nhỏ, nổi ở góc phải ngay trên thanh tab (chỉ đổi vị trí, không ẩn). */
+@media (max-width:719px){
+  .nf-badge body{padding-bottom:calc(var(--tabbar) + 44px)}
+  .nf-badge #nl-badge-frame{bottom:var(--tabbar)!important;transform:scale(.78);transform-origin:100% 100%}
+}
