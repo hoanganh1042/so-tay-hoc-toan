@@ -669,3 +669,6 @@ header.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:co
 .ang::before{content:"";position:absolute;left:50%;top:.18em;width:.32em;height:.32em;border-top:.06em solid currentColor;border-left:.06em solid currentColor;box-sizing:border-box;transform:translateX(-50%) scaleX(2.4) rotate(45deg);transform-origin:center}
 /* Dấu nhân "·": nới khoảng hai bên và làm đậm để không dính vào chữ số. */
 .mul{display:inline-block;margin:0 .2em;font-weight:700;transform:scale(1.15)}
+/* Bản trên Netlify (gói miễn phí) có huy hiệu cố định ở góc dưới: chừa chỗ để không che thanh tab. */
+.nf-badge body{padding-bottom:calc(var(--tabbar,0px) + 64px)}
+@media (max-width:719px){.nf-badge nav.tabs{bottom:64px}.nf-badge nav.tabs::after{content:"";position:absolute;left:0;right:0;top:100%;height:64px;background:var(--bg)}}
